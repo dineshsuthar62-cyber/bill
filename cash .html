@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Furniture Bill Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="nav-bar" id="navBar">
+        <div class="nav-brand">
+            <i class="fas fa-couch"></i>
+            <span>Furniture Billing</span>
+        </div>
+        <div class="nav-tabs">
+            <button class="nav-tab active" data-tab="billGenerator" id="tabBill">
+                <i class="fas fa-file-invoice"></i>
+                <span>Bill Generator</span>
+            </button>
+            <button class="nav-tab" data-tab="expenseCalculator" id="tabExpense">
+                <i class="fas fa-calculator"></i>
+                <span>Expense Calculator</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==================== BILL GENERATOR SECTION ==================== -->
+    <section class="page active" id="billGenerator">
+        <div class="container">
+
+            <!-- Bill Heading Input -->
+            <div class="card bill-header-card" id="billHeaderCard">
+                <h2 class="card-title"><i class="fas fa-heading"></i> Bill Details</h2>
+                <div class="header-inputs">
+                    <div class="form-group">
+                        <label for="billHeading">Bill Heading / Company Name</label>
+                        <input type="text" id="billHeading" placeholder="e.g. Sharma Furniture Works"
+                            autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="partyName">Party / Customer Name</label>
+                        <input type="text" id="partyName" placeholder="e.g. Mr. Ramesh Patel" autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="billDate">Date</label>
+                        <input type="date" id="billDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="billAddress">Address</label>
+                        <input type="text" id="billAddress" placeholder="e.g. 123, Main Road, City" autocomplete="off">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Main Column / Category -->
+            <div class="card form-card" id="mainColCard">
+                <h2 class="card-title"><i class="fas fa-layer-group"></i> Add Main Column</h2>
+                <form id="addMainColForm" class="item-form">
+                    <div class="form-row">
+                        <div class="form-group flex-2">
+                            <label for="mainColName">Category Name</label>
+                            <input type="text" id="mainColName" placeholder="e.g. Kitchen, Bedroom, Wardrobe" required
+                                autocomplete="off">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-secondary" id="addMainColBtn">
+                        <i class="fas fa-columns"></i> Add Main Column
+                    </button>
+                </form>
+            </div>
+
+            <!-- Add Item Form -->
+            <div class="card form-card" id="formCard">
+                <h2 class="card-title"><i class="fas fa-plus-circle"></i> Add Item</h2>
+                <form id="addItemForm" class="item-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productName">Description</label>
+                            <input type="text" id="productName" placeholder="e.g. Wardrobe, TV Unit" required
+                                autocomplete="off">
+                        </div>
+                        <div class="form-group">
+                            <label for="productLength">Length (Inch)</label>
+                            <input type="number" id="productLength" placeholder="e.g. 10" step="0.01" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="productWidth">Width (Inch)</label>
+                            <input type="number" id="productWidth" placeholder="e.g. 8" step="0.01" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="productMultiple">Multiple</label>
+                            <input type="number" id="productMultiple" placeholder="e.g. 1.50" step="0.01" min="0.01"
+                                value="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="productQty">Quantity</label>
+                            <input type="number" id="productQty" placeholder="e.g. 2" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="productRate">Rate (₹)</label>
+                            <input type="number" id="productRate" placeholder="e.g. 850" step="0.01" min="0" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="addItemBtn">
+                        <i class="fas fa-plus"></i> Add to Bill
+                    </button>
+                </form>
+            </div>
+
+            <!-- Bill Table -->
+            <div class="card table-card" id="billTableCard">
+                <div class="table-header">
+                    <h2 class="card-title"><i class="fas fa-list-alt"></i> Bill Items</h2>
+                    <span class="item-count" id="itemCount">0 items</span>
+                </div>
+                <div class="table-wrapper">
+                    <table id="billTable">
+                        <thead>
+                            <tr>
+                                <th>Sr.</th>
+                                <th>Description</th>
+                                <th>Size (L × W)</th>
+                                <th>Multiple</th>
+                                <th>Sqft</th>
+                                <th>Qty</th>
+                                <th>Rate (₹)</th>
+                                <th>Amount (₹)</th>
+                                <th class="no-print">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="billTableBody">
+                            <!-- Dynamic rows go here -->
+                        </tbody>
+                        <tfoot>
+                            <tr class="total-row">
+                                <td colspan="7" class="total-label">Grand Total</td>
+                                <td class="total-amount" id="grandTotal">₹ 0.00</td>
+                                <td class="no-print"></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+                <div class="empty-state" id="emptyState">
+                    <i class="fas fa-inbox"></i>
+                    <p>No items added yet. Use the form above to add products.</p>
+                </div>
+            </div>
+
+            <!-- Generate Button -->
+            <div class="action-bar" id="actionBar">
+                <button class="btn btn-danger" id="clearAllBtn" style="display:none;">
+                    <i class="fas fa-trash-alt"></i> Clear All
+                </button>
+                <button class="btn btn-success btn-generate" id="generateBillBtn" style="display:none;">
+                    <i class="fas fa-print"></i> Generate & Print Bill
+                </button>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== EXPENSE CALCULATOR SECTION ==================== -->
+    <section class="page" id="expenseCalculator">
+        <div class="container">
+
+            <!-- Party Info -->
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-user-tie"></i> Party Details</h2>
+                <div class="header-inputs">
+                    <div class="form-group">
+                        <label for="expPartyName">Party Name</label>
+                        <input type="text" id="expPartyName" placeholder="e.g. Mr. Ramesh Patel" autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="expProjectName">Project / Site Name</label>
+                        <input type="text" id="expProjectName" placeholder="e.g. Patel Residence" autocomplete="off">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Expense Form -->
+            <div class="card form-card" id="expFormCard">
+                <h2 class="card-title"><i class="fas fa-plus-circle"></i> Add Expense</h2>
+                <form id="addExpenseForm" class="item-form">
+                    <div class="form-row">
+                        <div class="form-group flex-2">
+                            <label for="expDescription">Expense Description</label>
+                            <input type="text" id="expDescription" placeholder="e.g. Plywood 18mm" required
+                                autocomplete="off">
+                        </div>
+                        <div class="form-group">
+                            <label for="expCategory">Category</label>
+                            <select id="expCategory">
+                                <option value="Material">Material</option>
+                                <option value="Labour">Labour</option>
+                                <option value="Hardware">Hardware</option>
+                                <option value="Transport">Transport</option>
+                                <option value="Polish/Paint">Polish/Paint</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="expAmount">Amount (₹)</label>
+                            <input type="number" id="expAmount" placeholder="e.g. 5000" step="0.01" min="0" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="addExpenseBtn">
+                        <i class="fas fa-plus"></i> Add Expense
+                    </button>
+                </form>
+            </div>
+
+            <!-- Expense Table -->
+            <div class="card table-card" id="expTableCard">
+                <div class="table-header">
+                    <h2 class="card-title"><i class="fas fa-receipt"></i> Expenses</h2>
+                    <span class="item-count" id="expItemCount">0 expenses</span>
+                </div>
+                <div class="table-wrapper">
+                    <table id="expenseTable">
+                        <thead>
+                            <tr>
+                                <th>Sr.</th>
+                                <th>Description</th>
+                                <th>Category</th>
+                                <th>Amount (₹)</th>
+                                <th class="no-print">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="expenseTableBody">
+                            <!-- Dynamic expense rows -->
+                        </tbody>
+                        <tfoot>
+                            <tr class="total-row">
+                                <td colspan="3" class="total-label">Total Expenses</td>
+                                <td class="total-amount" id="expGrandTotal">₹ 0.00</td>
+                                <td class="no-print"></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+                <div class="empty-state" id="expEmptyState">
+                    <i class="fas fa-wallet"></i>
+                    <p>No expenses added yet. Use the form above to add expenses.</p>
+                </div>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="summary-grid" id="expSummaryGrid" style="display:none;">
+                <div class="summary-card material">
+                    <i class="fas fa-box"></i>
+                    <div class="summary-info">
+                        <span class="summary-label">Material</span>
+                        <span class="summary-value" id="sumMaterial">₹ 0</span>
+                    </div>
+                </div>
+                <div class="summary-card labour">
+                    <i class="fas fa-hard-hat"></i>
+                    <div class="summary-info">
+                        <span class="summary-label">Labour</span>
+                        <span class="summary-value" id="sumLabour">₹ 0</span>
+                    </div>
+                </div>
+                <div class="summary-card hardware">
+                    <i class="fas fa-tools"></i>
+                    <div class="summary-info">
+                        <span class="summary-label">Hardware</span>
+                        <span class="summary-value" id="sumHardware">₹ 0</span>
+                    </div>
+                </div>
+                <div class="summary-card transport">
+                    <i class="fas fa-truck"></i>
+                    <div class="summary-info">
+                        <span class="summary-label">Transport</span>
+                        <span class="summary-value" id="sumTransport">₹ 0</span>
+                    </div>
+                </div>
+                <div class="summary-card polish">
+                    <i class="fas fa-paint-roller"></i>
+                    <div class="summary-info">
+                        <span class="summary-label">Polish/Paint</span>
+                        <span class="summary-value" id="sumPolish">₹ 0</span>
+                    </div>
+                </div>
+                <div class="summary-card other">
+                    <i class="fas fa-ellipsis-h"></i>
+                    <div class="summary-info">
+                        <span class="summary-label">Other</span>
+                        <span class="summary-value" id="sumOther">₹ 0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Bar -->
+            <div class="action-bar" id="expActionBar">
+                <button class="btn btn-danger" id="clearExpBtn" style="display:none;">
+                    <i class="fas fa-trash-alt"></i> Clear All
+                </button>
+                <button class="btn btn-success btn-generate" id="printExpBtn" style="display:none;">
+                    <i class="fas fa-print"></i> Print Expense Report
+                </button>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Print-Only Header (shown only when printing) -->
+    <div class="print-header" id="printHeader">
+        <h1 id="printBillHeading"></h1>
+        <div class="print-meta">
+            <p id="printPartyName"></p>
+            <p id="printAddress"></p>
+            <p id="printDate"></p>
+        </div>
+        <hr class="print-divider">
+    </div>
+
+    <div class="print-footer" id="printFooter">
+        <div class="signature-section">
+            <div class="signature-box">
+                <div class="signature-line"></div>
+                <p>Authorized Signature</p>
+            </div>
+            <div class="signature-box">
+                <div class="signature-line"></div>
+                <p>Customer Signature</p>
+            </div>
+        </div>
+        <p class="print-note">Thank you for your business!</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
